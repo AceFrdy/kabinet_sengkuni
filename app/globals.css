@@ -1,0 +1,477 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 4%;
+    --foreground: 0 0% 96%;
+    --card: 0 0% 7%;
+    --card-foreground: 0 0% 96%;
+    --popover: 0 0% 7%;
+    --popover-foreground: 0 0% 96%;
+    --primary: 0 0% 96%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 11%;
+    --secondary-foreground: 0 0% 96%;
+    --muted: 0 0% 11%;
+    --muted-foreground: 0 0% 55%;
+    --accent: 28 35% 49%;
+    --accent-foreground: 0 0% 96%;
+    --destructive: 0 72% 28%;
+    --destructive-foreground: 0 0% 96%;
+    --border: 0 0% 14%;
+    --input: 0 0% 14%;
+    --ring: 32 35% 49%;
+    --radius: 0.5rem;
+
+    --crimson: 0 72% 28%;
+    --crimson-bright: 0 78% 42%;
+    --gold: 35 42% 52%;
+    --gold-bright: 38 55% 62%;
+    --bronze: 24 38% 38%;
+    --copper: 18 45% 42%;
+    --burgundy: 345 45% 20%;
+  }
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    background-color: #0b0b0b;
+    color: hsl(var(--foreground));
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: hsl(var(--crimson) / 0.4);
+    color: hsl(var(--gold-bright));
+  }
+}
+
+/* ============ CUSTOM SCROLLBAR ============ */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0b0b0b;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, hsl(var(--gold) / 0.4), hsl(var(--crimson) / 0.4));
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, hsl(var(--gold)), hsl(var(--crimson-bright)));
+}
+
+/* ============ FONT CLASSES ============ */
+.font-display {
+  font-family: 'Cinzel', serif;
+  letter-spacing: 0.05em;
+}
+.font-serif-display {
+  font-family: 'Cormorant Garamond', serif;
+}
+.font-body {
+  font-family: 'Inter', sans-serif;
+}
+
+/* ============ TEXT GRADIENTS ============ */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #d4af6a 0%, #b08d57 40%, #8b6d3f 70%, #d4af6a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.text-crimson-glow {
+  text-shadow: 0 0 20px rgba(139, 0, 0, 0.6), 0 0 40px rgba(139, 0, 0, 0.3);
+}
+.text-gold-glow {
+  text-shadow: 0 0 18px rgba(176, 141, 87, 0.5), 0 0 35px rgba(176, 141, 87, 0.2);
+}
+
+/* ============ GOLD BORDER GLOW ============ */
+.gold-border {
+  border: 1px solid transparent;
+  background-image: linear-gradient(#121212, #121212), linear-gradient(135deg, rgba(176,141,87,0.5), rgba(176,141,87,0.1), rgba(176,141,87,0.5));
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+
+/* ============ GLASSMORPHISM ============ */
+.glass {
+  background: rgba(18, 18, 18, 0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(176, 141, 87, 0.12);
+}
+.glass-dark {
+  background: rgba(11, 11, 11, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(176, 141, 87, 0.1);
+}
+
+/* ============ NOISE OVERLAY ============ */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ============ CUSTOM CURSOR ============ */
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: hsl(var(--gold-bright));
+  pointer-events: none;
+  z-index: 99999;
+  mix-blend-mode: difference;
+  transition: transform 0.15s ease-out, width 0.2s, height 0.2s;
+}
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(176, 141, 87, 0.5);
+  pointer-events: none;
+  z-index: 99999;
+  transition: transform 0.25s ease-out, width 0.3s, height 0.3s, border-color 0.3s;
+}
+.cursor-ring.hovering {
+  width: 60px;
+  height: 60px;
+  border-color: hsl(var(--crimson-bright));
+  background: rgba(139, 0, 0, 0.05);
+}
+
+/* ============ SHIMMER ============ */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(176, 141, 87, 0.15) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+/* ============ SMOKE / FOG ============ */
+@keyframes smoke-drift {
+  0% { transform: translate(0, 0) scale(1); opacity: 0.08; }
+  50% { transform: translate(30px, -20px) scale(1.1); opacity: 0.04; }
+  100% { transform: translate(-20px, 15px) scale(1); opacity: 0.08; }
+}
+.smoke-layer {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  animation: smoke-drift 20s ease-in-out infinite;
+}
+
+/* ============ FLOATING DUST PARTICLES ============ */
+@keyframes dust-float {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.4; }
+  100% { transform: translateY(-100vh) translateX(40px); opacity: 0; }
+}
+
+/* ============ SPOTLIGHT PULSE ============ */
+@keyframes spotlight-pulse {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.25; }
+}
+.spotlight {
+  position: absolute;
+  top: -10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  height: 60%;
+  background: radial-gradient(ellipse at top, rgba(176, 141, 87, 0.15) 0%, transparent 60%);
+  animation: spotlight-pulse 8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ============ GLOW BUTTON ============ */
+.glow-btn {
+  position: relative;
+  border: 1px solid rgba(176, 141, 87, 0.5);
+  background: linear-gradient(135deg, rgba(18,18,18,0.8), rgba(27,27,27,0.8));
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.glow-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(139,0,0,0.3), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s;
+  border-radius: inherit;
+}
+.glow-btn:hover::before {
+  opacity: 1;
+}
+.glow-btn:hover {
+  border-color: hsl(var(--gold-bright));
+  box-shadow: 0 0 30px rgba(176, 141, 87, 0.3), 0 0 60px rgba(139, 0, 0, 0.15);
+}
+
+/* ============ NAV UNDERLINE ============ */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, hsl(var(--gold-bright)), transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* ============ HOLOGRAM ============ */
+@keyframes holo-flicker {
+  0%, 100% { opacity: 0.85; }
+  92% { opacity: 0.85; }
+  93% { opacity: 0.5; }
+  94% { opacity: 0.85; }
+  96% { opacity: 0.6; }
+  97% { opacity: 0.85; }
+}
+.hologram {
+  animation: holo-flicker 4s infinite;
+}
+.holo-grid {
+  background-image:
+    linear-gradient(rgba(176,141,87,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(176,141,87,0.06) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* ============ SCAN LINE ============ */
+@keyframes scan-line {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(400%); }
+}
+
+/* ============ TIMELINE GLOW ============ */
+@keyframes timeline-glow {
+  0%, 100% { box-shadow: 0 0 8px rgba(176,141,87,0.4); }
+  50% { box-shadow: 0 0 16px rgba(176,141,87,0.7), 0 0 30px rgba(139,0,0,0.2); }
+}
+
+/* ============ TYPING CURSOR ============ */
+@keyframes blink-cursor {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+.typing-cursor {
+  display: inline-block;
+  width: 2px;
+  background: hsl(var(--gold-bright));
+  margin-left: 4px;
+  animation: blink-cursor 1s infinite;
+}
+
+/* ============ BATIK KAWUNG PATTERN ============ */
+.batik-kawung {
+  background-image: radial-gradient(circle at 50% 50%, rgba(176,141,87,0.04) 2px, transparent 3px),
+    radial-gradient(circle at 0% 0%, rgba(176,141,87,0.03) 2px, transparent 3px),
+    radial-gradient(circle at 100% 100%, rgba(176,141,87,0.03) 2px, transparent 3px);
+  background-size: 40px 40px;
+}
+
+/* ============ PARANG PATTERN ============ */
+.batik-parang {
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 18px,
+    rgba(176,141,87,0.025) 18px,
+    rgba(176,141,87,0.025) 20px
+  );
+}
+
+/* ============ CANDI RELIEF TEXTURE ============ */
+.candi-texture {
+  background-image:
+    radial-gradient(at 20% 30%, rgba(176,141,87,0.03) 0px, transparent 50%),
+    radial-gradient(at 80% 70%, rgba(139,0,0,0.04) 0px, transparent 50%),
+    radial-gradient(at 50% 100%, rgba(176,141,87,0.02) 0px, transparent 50%);
+}
+
+/* ============ REVEAL ANIMATION UTILITY ============ */
+.reveal-blur {
+  filter: blur(12px);
+  opacity: 0;
+}
+
+/* ============ MAGNETIC BUTTON ============ */
+.magnetic {
+  transition: transform 0.2s ease-out;
+}
+
+/* ============ GOLD LINE ============ */
+.gold-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, hsl(var(--gold) / 0.6), transparent);
+}
+.gold-line-vertical {
+  width: 1px;
+  background: linear-gradient(180deg, transparent, hsl(var(--gold) / 0.5), transparent);
+}
+
+/* ============ DOSSIER CARD ============ */
+.dossier-card {
+  position: relative;
+  background: linear-gradient(160deg, rgba(18,18,18,0.9), rgba(11,11,11,0.95));
+  border: 1px solid rgba(176, 141, 87, 0.15);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+.dossier-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, hsl(var(--gold) / 0.5), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.8s;
+}
+.dossier-card:hover::after {
+  transform: translateX(100%);
+}
+.dossier-card:hover {
+  border-color: hsl(var(--gold) / 0.4);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 40px rgba(139,0,0,0.15), 0 0 30px rgba(176,141,87,0.1);
+}
+
+/* ============ GALLERY HOVER ============ */
+.gallery-item {
+  overflow: hidden;
+  position: relative;
+}
+.gallery-item img {
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), filter 0.5s;
+}
+.gallery-item:hover img {
+  transform: scale(1.08);
+  filter: brightness(0.5) contrast(1.1) saturate(1.2);
+}
+
+/* ============ ANIMATED GRADIENT BORDER ============ */
+@keyframes gradient-rotate {
+  0% { --angle: 0deg; }
+  100% { --angle: 360deg; }
+}
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+.gradient-border-rotate {
+  --angle: 0deg;
+  border: 1px solid;
+  border-image: conic-gradient(from var(--angle), rgba(176,141,87,0.6), rgba(139,0,0,0.3), rgba(176,141,87,0.6)) 1;
+  animation: gradient-rotate 6s linear infinite;
+}
+
+/* ============ HIDE DEFAULT CURSOR ON DESKTOP ============ */
+@media (min-width: 1024px) {
+  * {
+    cursor: none !important;
+  }
+}
+
+/* ============ PUPPET STRING ============ */
+.puppet-string {
+  position: absolute;
+  background: linear-gradient(180deg, rgba(176,141,87,0.5), rgba(176,141,87,0.05));
+  width: 1px;
+  transform-origin: top center;
+  pointer-events: none;
+}
+
+/* ============ RIPPLE ============ */
+@keyframes ripple-expand {
+  0% { transform: scale(0); opacity: 0.5; }
+  100% { transform: scale(4); opacity: 0; }
+}
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(176, 141, 87, 0.3);
+  animation: ripple-expand 0.6s ease-out;
+  pointer-events: none;
+}
+
+/* ============ SCROLLBAR HIDDEN FOR SECTIONS ============ */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ============ GUNUNGAN / WAYANG SILHOUETTE ============ */
+.gunungan-shadow {
+  filter: drop-shadow(0 0 20px rgba(139,0,0,0.3));
+}
+
+/* ============ JAVANESE TEXT WATERMARK ============ */
+.javanese-watermark {
+  font-family: 'Noto Sans Javanese', 'Cinzel', serif;
+  opacity: 0.04;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* ============ HOVER TILT ============ */
+.tilt-card {
+  transition: transform 0.3s ease-out;
+  transform-style: preserve-3d;
+}
+
+/* ============ MARQUEE ============ */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.marquee {
+  animation: marquee 40s linear infinite;
+}
