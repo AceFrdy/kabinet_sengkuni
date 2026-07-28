@@ -30,6 +30,10 @@ type Minister = {
   tearHeight?: string;
   tearRotate?: string;
   objectPosition?: string;
+  // --- Torn paper eye strip position ---
+  eyeStripTop?: string;    // e.g. '30%' — vertical position of the eye censor strip
+  eyeStripRotate?: string; // e.g. '-1deg' — slight tilt of the strip
+  eyeStripLabel?: string;  // e.g. 'CLASSIFIED'
 };
 
 const ministers: Minister[] = [
@@ -49,6 +53,10 @@ const ministers: Minister[] = [
     tearWidth: '40%',
     tearHeight: '12%',
     tearRotate: '0deg',
+    // 🔧 Edit posisi strip mata di sini:
+    eyeStripTop: '10%',
+    eyeStripRotate: '-1.5deg',
+    eyeStripLabel: 'CLASSIFIED',
   },
   {
     code: 'M-B-002',
@@ -61,6 +69,10 @@ const ministers: Minister[] = [
     detail: 'Spesialisasi: veto tak terlihat, veto diam, penunjukan dari belakang. Tak ada jejak digital yang tersisa.',
     imageSrc: '/images/FRD.jpeg',
     objectPosition: 'center 15%',
+    // 🔧 Edit posisi strip mata di sini:
+    eyeStripTop: '36%',
+    eyeStripRotate: '1deg',
+    eyeStripLabel: 'TOP SECRET',
   },
   {
     code: 'M-N-003',
@@ -72,6 +84,10 @@ const ministers: Minister[] = [
     span: '',
     detail: 'Spesialisasi: framing berita, agenda setting, repetisi mantra retoris. Kebenaran adalah apa yang diulang.',
     imageSrc: '/images/LS.jpeg',
+    // 🔧 Edit posisi strip mata di sini:
+    eyeStripTop: '10%',
+    eyeStripRotate: '-2deg',
+    eyeStripLabel: 'REDACTED',
   },
   {
     code: 'M-K-004',
@@ -83,6 +99,10 @@ const ministers: Minister[] = [
     span: '',
     detail: 'Spesialisasi: rewrite legislasi, lobbi gelap, transaksi non-formal. Pasal demi pasal dijual tanwa lelang.',
     imageSrc: '/images/FA.jpeg',
+    // 🔧 Edit posisi strip mata di sini:
+    eyeStripTop: '10%',
+    eyeStripRotate: '1.5deg',
+    eyeStripLabel: 'TERBATAS',
   },
   {
     code: 'M-D-005',
@@ -95,6 +115,10 @@ const ministers: Minister[] = [
     detail: 'Spesialisasi: distract & redirect, crisis manufacturing, smoke screen nasional. Satu skandal mengubur skandal lain.',
     imageSrc: '/images/AS.jpeg',
     objectPosition: 'center 15%',
+    // 🔧 Edit posisi strip mata di sini:
+    eyeStripTop: '33%',
+    eyeStripRotate: '-0.5deg',
+    eyeStripLabel: 'RAHASIA',
   },
   {
     code: 'M-P-006',
@@ -106,6 +130,10 @@ const ministers: Minister[] = [
     span: '',
     detail: 'Spesialisasi: brand politik, photo-op strategis, narasi kepahlawanan fiktif. Wajah adalah segalanya.',
     imageSrc: '/images/FRD.jpeg',
+    // 🔧 Edit posisi strip mata di sini:
+    eyeStripTop: '10%',
+    eyeStripRotate: '2deg',
+    eyeStripLabel: 'CONFIDENTIAL',
   },
 ];
 
@@ -143,6 +171,29 @@ export default function Kabinet() {
           ))}
         </div>
       </div>
+
+      {/* Hidden SVG for torn paper displacement map filter and clip paths */}
+      <svg style={{ position: 'absolute', width: 0, height: 0, overflow: 'hidden' }} aria-hidden="true">
+        <defs>
+          <filter id="torn-paper-edge" x="-10%" y="-10%" width="120%" height="120%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="4" result="noise" seed={1} />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+
+          <clipPath id="clip-torn-1" clipPathUnits="objectBoundingBox">
+            <path d="M 0.05,0.05 C 0.25,0.03 0.75,0.06 0.95,0.04 C 0.97,0.25 0.94,0.75 0.96,0.95 C 0.75,0.97 0.25,0.94 0.04,0.96 C 0.03,0.75 0.06,0.25 0.05,0.05 Z" />
+          </clipPath>
+          <clipPath id="clip-torn-2" clipPathUnits="objectBoundingBox">
+            <path d="M 0.04,0.06 C 0.35,0.04 0.65,0.05 0.96,0.03 C 0.94,0.35 0.97,0.65 0.95,0.97 C 0.65,0.95 0.35,0.96 0.03,0.94 C 0.05,0.65 0.04,0.35 0.04,0.06 Z" />
+          </clipPath>
+          <clipPath id="clip-torn-3" clipPathUnits="objectBoundingBox">
+            <path d="M 0.06,0.04 C 0.3,0.05 0.7,0.03 0.94,0.05 C 0.96,0.3 0.95,0.7 0.97,0.94 C 0.7,0.96 0.3,0.95 0.05,0.97 C 0.04,0.7 0.03,0.3 0.06,0.04 Z" />
+          </clipPath>
+          <clipPath id="clip-torn-horizontal" clipPathUnits="objectBoundingBox">
+            <path d="M -0.1,0.2 C 0.25,0.05 0.75,0.35 1.1,0.2 L 1.1,0.8 C 0.75,0.65 0.25,0.95 -0.1,0.8 Z" />
+          </clipPath>
+        </defs>
+      </svg>
     </section>
   );
 }
@@ -181,41 +232,44 @@ function DossierCard({ minister, index }: { minister: Minister; index: number })
       }
     >
       {minister.imageSrc ? (
-        <div className="absolute inset-0 overflow-hidden rounded-sm">
-          <img
-            src={minister.imageSrc}
-            alt={minister.title}
-            className="h-full w-full object-cover"
-            style={{ objectPosition: minister.objectPosition || 'center' }}
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/20 to-black/80" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(176,141,87,0.2),_transparent_55%)]" />
-          {minister.code === 'M-A-001' ? (
+        <div
+          className={`torn-paper-wrapper absolute inset-3.5 z-0 ${
+            index % 6 === 1 || index % 6 === 5 ? 'has-fold-tr' : index % 6 === 4 ? 'has-fold-bl' : ''
+          }`}
+          style={
+            {
+              '--init-rot': `${((index * 2.3) % 5) - 2.5}deg`,
+              '--hover-rot': `${(((index * 2.3) % 5) - 2.5) + (index % 2 === 0 ? 1 : -1)}deg`,
+              '--clip-id': `url(#clip-torn-${(index % 3) + 1})`,
+            } as React.CSSProperties
+          }
+        >
+          <div className="torn-paper-frame w-full h-full relative">
+            <div className="torn-paper-photo-container">
+              <img
+                src={minister.imageSrc}
+                alt={minister.title}
+                className="torn-paper-img"
+                style={{ objectPosition: minister.objectPosition || 'center' }}
+              />
+              {/* Cinematic overlays inside the photo container to keep it dark and readable */}
+              <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/20 to-black/80 pointer-events-none z-10" />
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(176,141,87,0.2),_transparent_55%)] pointer-events-none z-10" />
+            </div>
+
+            {/* Torn paper eye censor strip — OUTSIDE multiply context so it stays visible */}
             <div
-              className="absolute"
+              className="torn-eye-strip"
               style={{
-                top: minister.tearTop ?? '-20%',
-                left: minister.tearLeft ?? '0%',
-                width: minister.tearWidth ?? '100%',
-                height: minister.tearHeight ?? '20%',
-                opacity: minister.tearOpacity ?? 1,
-                backgroundColor: 'rgba(240,240,235,1)',
-                backgroundImage: "url('/background/BG.svg')",
-                backgroundSize: 'cover',
-                backgroundPosition: 'center',
-                WebkitMaskImage: "url('/background/kertas_sobek_horizontal.svg')",
-                maskImage: "url('/background/kertas_sobek_horizontal.svg')",
-                WebkitMaskSize: '100% 100%',
-                maskSize: '100% 100%',
-                WebkitMaskRepeat: 'no-repeat',
-                maskRepeat: 'no-repeat',
-                WebkitMaskPosition: 'center',
-                maskPosition: 'center',
-                transform: minister.tearRotate ?? '0deg',
-                filter: 'contrast(1.1) brightness(1.05) saturate(1.15)',
+                top: `calc(${minister.eyeStripTop ?? '30%'} + 14px)`,
+                transform: `rotate(${minister.eyeStripRotate ?? '0deg'})`,
               }}
-            />
-          ) : null}
+            >
+              <span className="torn-eye-text">
+                {minister.eyeStripLabel ?? 'CLASSIFIED'}
+              </span>
+            </div>
+          </div>
         </div>
       ) : null}
 

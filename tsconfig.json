@@ -1,6 +1,6 @@
 {
   "compilerOptions": {
-    "target": "es5",
+    "target": "es6",
     "ignoreDeprecations": "5.0",
     "lib": [
       "dom",
