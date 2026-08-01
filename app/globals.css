@@ -476,49 +476,35 @@
   animation: marquee 40s linear infinite;
 }
 
+
 /* ============ TORN PAPER PORTRAIT EFFECT ============ */
+
+/* ─── Outer wrapper: rotation + drop shadow ─── */
 .torn-paper-wrapper {
   transform: rotate(var(--init-rot, 0deg)) translateY(0);
-  transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1), filter 300ms cubic-bezier(0.4, 0, 0.2, 1);
-  filter: url(#torn-paper-edge) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
-  clip-path: var(--clip-id, none);
-  overflow: hidden;
+  transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1),
+              filter  300ms cubic-bezier(0.4, 0, 0.2, 1);
+  /* shadow wraps the whole clipped shape including the strip */
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.75));
 }
 
 .group:hover .torn-paper-wrapper {
-  transform: rotate(var(--hover-rot, 1deg)) translateY(-6px);
-  filter: url(#torn-paper-edge) drop-shadow(0 14px 24px rgba(0, 0, 0, 0.6));
+  transform: rotate(var(--hover-rot, 1deg)) translateY(-7px);
+  filter: drop-shadow(0 22px 40px rgba(0, 0, 0, 0.92));
 }
 
-.torn-paper-frame {
-  background: linear-gradient(135deg, #FAF7F2 0%, #F5F0E8 50%, #EFE8DD 100%);
-}
-
-.torn-paper-frame::before {
-  content: '';
+/* ─── Photo layer (only bottom half visible) ─── */
+.torn-photo-bottom {
   position: absolute;
   inset: 0;
-  opacity: 0.09;
-  mix-blend-mode: multiply;
-  pointer-events: none;
-  z-index: 2;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paper-noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paper-noise)'/%3E%3C/svg%3E");
-}
-
-.torn-paper-photo-container {
-  position: absolute;
-  inset: 14px;
-  border: 1px solid rgba(90, 70, 55, 0.18);
   overflow: hidden;
-  z-index: 1;
-  mix-blend-mode: multiply;
 }
 
 .torn-paper-img {
   width: 100% !important;
   height: 100% !important;
   object-fit: cover;
-  filter: grayscale(0.45) contrast(1.25) brightness(0.92) sepia(0.06);
+  filter: grayscale(0.35) contrast(1.22) brightness(0.85) sepia(0.07);
   transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -526,106 +512,23 @@
   transform: scale(1.02);
 }
 
-/* 3D Folded Corner - Top Right */
-.torn-paper-wrapper.has-fold-tr .torn-paper-photo-container {
-  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%);
-}
-
-.torn-paper-wrapper.has-fold-tr .torn-paper-frame::after {
-  content: '';
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  width: 22px;
-  height: 22px;
-  background: linear-gradient(225deg, transparent 50%, rgba(0,0,0,0.3) 50%, rgba(90,70,55,0.2) 55%, #EFE8DD 60%);
-  filter: drop-shadow(-2px 2px 3px rgba(0,0,0,0.35));
-  pointer-events: none;
-  z-index: 4;
-}
-
-/* 3D Folded Corner - Bottom Left */
-.torn-paper-wrapper.has-fold-bl .torn-paper-photo-container {
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 22px 100%, 0 calc(100% - 22px));
-}
-
-.torn-paper-wrapper.has-fold-bl .torn-paper-frame::after {
-  content: '';
-  position: absolute;
-  bottom: 14px;
-  left: 14px;
-  width: 22px;
-  height: 22px;
-  background: linear-gradient(45deg, transparent 50%, rgba(0,0,0,0.3) 50%, rgba(90,70,55,0.2) 55%, #EFE8DD 60%);
-  filter: drop-shadow(2px -2px 3px rgba(0,0,0,0.35));
-  pointer-events: none;
-  z-index: 4;
-}
-
-/* Eye Censor Torn Paper Strip */
-.torn-eye-strip {
-  position: absolute;
-  left: -12%;
-  width: 124%;
-  height: 42px;
-  background: linear-gradient(180deg, #FAF7F2 0%, #F2EBE0 50%, #EFE8DD 100%);
-  clip-path: polygon(
-    0% 18%,
-    3% 8%,
-    7% 22%,
-    12% 6%,
-    18% 20%,
-    24% 4%,
-    30% 16%,
-    37% 2%,
-    44% 18%,
-    51% 5%,
-    58% 20%,
-    65% 4%,
-    72% 18%,
-    79% 2%,
-    86% 16%,
-    92% 4%,
-    96% 14%,
-    100% 5%,
-    100% 82%,
-    96% 96%,
-    91% 80%,
-    85% 98%,
-    78% 82%,
-    71% 96%,
-    64% 80%,
-    57% 96%,
-    50% 82%,
-    43% 98%,
-    36% 82%,
-    29% 96%,
-    22% 80%,
-    15% 96%,
-    8% 80%,
-    3% 94%,
-    0% 82%
-  );
-  z-index: 20;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  pointer-events: none;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
-  isolation: isolate;
-}
-
+/* Classification stamp badge on card */
 .torn-eye-text {
   font-family: 'Courier New', Courier, monospace;
   font-size: 9px;
   font-weight: 900;
   letter-spacing: 0.28em;
-  color: rgba(140, 15, 15, 0.88);
-  border: 1.5px dashed rgba(140, 15, 15, 0.5);
+  color: rgba(160, 20, 20, 0.9);
+  border: 1.5px dashed rgba(160, 20, 20, 0.5);
   padding: 2px 8px;
   text-transform: uppercase;
   user-select: none;
-  background: transparent;
+  background: rgba(15, 12, 10, 0.7);
+  backdrop-filter: blur(4px);
+  white-space: nowrap;
+  pointer-events: none;
+  border-radius: 2px;
 }
+
 
 

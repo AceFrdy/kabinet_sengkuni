@@ -7,8 +7,13 @@ export default function CustomCursor() {
   const [ringPos, setRingPos] = useState({ x: 0, y: 0 });
   const [hovering, setHovering] = useState(false);
   const [visible, setVisible] = useState(false);
+  const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
+    const isDesktop = window.innerWidth >= 1024;
+    setEnabled(isDesktop);
+    if (!isDesktop) return;
+
     let ringX = 0;
     let ringY = 0;
     let mouseX = 0;
@@ -47,7 +52,7 @@ export default function CustomCursor() {
     };
   }, []);
 
-  if (typeof window !== 'undefined' && window.innerWidth < 1024) return null;
+  if (!enabled) return null;
 
   return (
     <>
