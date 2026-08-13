@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { Ghost, Mail, Twitter, Github, Send, ArrowUp } from 'lucide-react';
+import Image from 'next/image';
 
 export default function Footer() {
   const scrollTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -60,9 +61,14 @@ export default function Footer() {
           <div>
             <div className="flex items-center gap-3 mb-6">
               <div className="relative">
-                <Ghost className="w-10 h-10 text-gold" strokeWidth={1} />
-                <div className="absolute inset-0 blur-md opacity-40">
-                  <Ghost className="w-10 h-10 text-crimson" strokeWidth={1} />
+                <div className="relative">
+                  <Image
+                    src="/Logo.png"
+                    alt="Logo"
+                    width={40}
+                    height={40}
+                    className="object-contain"
+                  />
                 </div>
               </div>
               <div>
