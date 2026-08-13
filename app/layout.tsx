@@ -39,10 +39,16 @@ export const metadata: Metadata = {
     'Mahabharata',
     'fiksi politik',
   ],
+  icons: {
+    icon: '/Logo.png',
+    shortcut: '/Logo.png',
+    apple: '/Logo.png',
+  },
   openGraph: {
     title: 'Kabinet Sengkuni',
     description: 'Di balik setiap keputusan, selalu ada tangan yang tak terlihat.',
     type: 'website',
+    images: ['/Logo.png'],
   },
 };
 
@@ -55,6 +61,8 @@ export default function RootLayout({
     <html lang="id" className="dark">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="icon" href="/Logo.png" type="image/png" />
+        <link rel="apple-touch-icon" href="/Logo.png" />
       </head>
       <body
         className={`${inter.variable} ${cinzel.variable} ${cormorant.variable} ${javanese.variable} font-body antialiased`}
