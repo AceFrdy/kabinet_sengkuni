@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Ghost } from 'lucide-react';
+import Image from 'next/image';
 
 const navItems = [
   { label: 'Beranda', href: '#beranda' },
@@ -50,21 +51,21 @@ export default function Navbar() {
             className="flex items-center gap-3 group"
           >
             <div className="relative">
-              <Ghost
-                className="w-8 h-8 text-gold transition-all duration-500 group-hover:text-crimson-bright"
-                strokeWidth={1}
+              <Image
+                src="/Logo.png"
+                alt="Logo"
+                width={40}
+                height={40}
+                className="object-contain"
               />
-              <div className="absolute inset-0 blur-md opacity-40 group-hover:opacity-70 transition-opacity">
-                <Ghost className="w-8 h-8 text-gold" strokeWidth={1} />
-              </div>
             </div>
             <div className="text-left">
-              <div className="font-display text-sm tracking-[0.2em] text-gold-bright leading-none">
+              {/* <div className="font-display text-sm tracking-[0.2em] text-gold-bright leading-none">
                 KABINET
               </div>
               <div className="font-serif-display text-lg tracking-wider text-foreground/80 leading-none mt-0.5">
                 Sengkuni
-              </div>
+              </div> */}
             </div>
           </button>
 
