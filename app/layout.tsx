@@ -27,6 +27,7 @@ const javanese = Noto_Sans_Javanese({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://kabinetsengkuni.com'),
   title: 'Kabinet Sengkuni — Di Balik Setiap Keputusan',
   description:
     'Karya kritik sosial fiktif bergaya wayang Jawa modern. Menjelajahi intrik, manipulasi, dan permainan kekuasaan melalui arsip rahasia kerajaan.',
@@ -39,6 +40,20 @@ export const metadata: Metadata = {
     'Mahabharata',
     'fiksi politik',
   ],
+  alternates: {
+    canonical: '/',
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
   icons: {
     icon: '/Logo.png',
     shortcut: '/Logo.png',
@@ -50,7 +65,14 @@ export const metadata: Metadata = {
     type: 'website',
     images: ['/Logo.png'],
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Kabinet Sengkuni — Di Balik Setiap Keputusan',
+    description: 'Di balik setiap keputusan, selalu ada tangan yang tak terlihat.',
+    images: ['/Logo.png'],
+  },
 };
+
 
 export default function RootLayout({
   children,
