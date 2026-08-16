@@ -26,7 +26,7 @@ const programs: Program[] = [
     id: 'p1',
     phase: 'FASE I',
     title: 'Fabrikasi Narasi',
-    desc: 'Menciptakan cerita yang diulang hingga terdengar seperti kebenaran. Repetisi adalah ibu dari keyakinan.',
+    desc: 'Menciptakan cerita yang diulang hingga terdengar seperti kebenaran.',
     icon: PenLine,
     tactic: 'Repetisi mantra retoris',
   },
