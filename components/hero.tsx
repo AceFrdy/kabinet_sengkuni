@@ -89,7 +89,7 @@ export default function Hero() {
           </div>
 
           {/* Empty chairs silhouette along the table */}
-          <div className="flex justify-around items-end -mt-20 px-8">
+          <div className="flex justify-around items-end -mt-20 px-8 hidden md:flex">
             {Array.from({ length: 7 }).map((_, i) => (
               <div
                 key={i}
@@ -158,17 +158,17 @@ export default function Hero() {
 
         {/* Title */}
         <motion.h1
-          initial={{ opacity: 0, y: 40, filter: 'blur(15px)' }}
-          animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-          transition={{ duration: 1.5, delay: 0.6 }}
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1.2, delay: 0.6 }}
           className="font-display text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-bold tracking-[0.08em] text-gold-gradient text-gold-glow"
         >
           KABINET
         </motion.h1>
         <motion.h2
-          initial={{ opacity: 0, y: 40, filter: 'blur(15px)' }}
-          animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-          transition={{ duration: 1.5, delay: 0.9 }}
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1.2, delay: 0.9 }}
           className="font-serif-display text-5xl sm:text-7xl md:text-8xl lg:text-[10rem] font-light tracking-[0.04em] text-foreground/90 -mt-2 md:-mt-6"
         >
           Sengkuni

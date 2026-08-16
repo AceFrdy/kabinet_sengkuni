@@ -6,7 +6,6 @@ import Hero from '@/components/hero';
 import Manifesto from '@/components/manifesto';
 import Kabinet from '@/components/kabinet';
 import Program from '@/components/program';
-import DataViz from '@/components/data-viz';
 import QuoteSection from '@/components/quote-section';
 import Gallery from '@/components/gallery';
 import Timeline from '@/components/timeline';
@@ -27,7 +26,6 @@ export default function Home() {
           <Manifesto />
           <Kabinet />
           <Program />
-          <DataViz />
           <QuoteSection />
           <Gallery />
           <Timeline />

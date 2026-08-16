@@ -135,10 +135,10 @@ export default function Kabinet() {
       <div className="relative z-10 max-w-7xl mx-auto px-6">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30, filter: 'blur(10px)' }}
-          whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 1 }}
+          transition={{ duration: 0.8 }}
           className="text-center mb-20"
         >
           <div className="flex items-center justify-center gap-4 mb-6">
@@ -195,7 +195,7 @@ export default function Kabinet() {
           </clipPath>
 
           {/* ===== MICRO-FINE PAPER FIBER EDGE RIMS (viewBox 0 0 100 100) ===== */}
-          <g id="thin-paper-rim-1" filter="url(#torn-displace)">
+          <g id="thin-paper-rim-1">
             <path
               d="M -5,42 C 15,36 35,28 55,30 C 75,32 90,37 105,40 L 105,40.3 C 90,37.3 75,32.3 55,30.3 C 35,28.3 15,36.3 -5,42.3 Z"
               fill="url(#thin-paper-grad)"
@@ -209,7 +209,7 @@ export default function Kabinet() {
             />
           </g>
 
-          <g id="thin-paper-rim-2" filter="url(#torn-displace)">
+          <g id="thin-paper-rim-2">
             <path
               d="M -5,38 C 18,31 40,35 60,29 C 78,31 92,36 105,34 L 105,34.3 C 92,36.3 78,31.3 60,29.3 C 40,35.3 18,31.3 -5,38.3 Z"
               fill="url(#thin-paper-grad)"
@@ -223,7 +223,7 @@ export default function Kabinet() {
             />
           </g>
 
-          <g id="thin-paper-rim-3" filter="url(#torn-displace)">
+          <g id="thin-paper-rim-3">
             <path
               d="M -5,44 C 16,35 38,32 58,34 C 76,28 90,33 105,38 L 105,38.3 C 90,33.3 76,28.3 58,34.3 C 38,32.3 16,35.3 -5,44.3 Z"
               fill="url(#thin-paper-grad)"
@@ -265,10 +265,10 @@ function DossierCard({ minister, index }: { minister: Minister; index: number })
   return (
     <motion.div
       ref={cardRef}
-      initial={{ opacity: 0, y: 40, filter: 'blur(10px)' }}
-      whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-50px' }}
-      transition={{ duration: 0.8, delay: index * 0.1 }}
+      transition={{ duration: 0.6, delay: index * 0.08 }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onMouseMove={handleMove}

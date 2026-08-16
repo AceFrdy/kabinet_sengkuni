@@ -98,7 +98,6 @@ export default function Footer() {
                 { label: 'Manifesto', href: '#manifesto' },
                 { label: 'Kabinet', href: '#kabinet' },
                 { label: 'Program Kerja', href: '#program' },
-                { label: 'Metrik', href: '#kronik' },
                 { label: 'Arsip Visual', href: '#arsip' },
               ].map((link) => (
                 <li key={link.href}>

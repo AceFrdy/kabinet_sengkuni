@@ -99,10 +99,10 @@ export default function Program() {
       <div className="relative z-10 max-w-7xl mx-auto px-6">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30, filter: 'blur(10px)' }}
-          whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 1 }}
+          transition={{ duration: 0.8 }}
           className="text-center mb-20"
         >
           <div className="flex items-center justify-center gap-4 mb-6">
@@ -130,10 +130,10 @@ export default function Program() {
                   initial={{ opacity: 0, x: -30 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: i * 0.08 }}
+                  transition={{ duration: 0.5, delay: i * 0.05 }}
                   onClick={() => setActive(i)}
                   onMouseEnter={() => setActive(i)}
-                  className={`w-full text-left p-4 rounded-sm border transition-all duration-400 flex items-center gap-4 group ${
+                  className={`w-full text-left p-4 rounded-sm border transition-all duration-300 flex items-center gap-4 group ${
                     isActive
                       ? 'border-gold/40 bg-secondary/30'
                       : 'border-transparent hover:border-gold/15 hover:bg-secondary/10'
@@ -186,10 +186,10 @@ export default function Program() {
             <AnimatePresence mode="wait">
               <motion.div
                 key={active}
-                initial={{ opacity: 0, y: 30, filter: 'blur(15px)' }}
-                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                exit={{ opacity: 0, y: -20, filter: 'blur(10px)' }}
-                transition={{ duration: 0.5 }}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.2, ease: 'easeOut' }}
                 className="glass rounded-sm p-8 md:p-12 w-full relative overflow-hidden"
               >
                 {/* Large phase number */}

@@ -69,10 +69,10 @@ export default function Gallery() {
       <div className="relative z-10 max-w-7xl mx-auto px-6">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30, filter: 'blur(10px)' }}
-          whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 1 }}
+          transition={{ duration: 0.8 }}
           className="text-center mb-20"
         >
           <div className="flex items-center justify-center gap-4 mb-6">
@@ -93,10 +93,10 @@ export default function Gallery() {
           {galleryItems.map((item, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, scale: 0.95, filter: 'blur(10px)' }}
-              whileInView={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true, margin: '-50px' }}
-              transition={{ duration: 0.7, delay: i * 0.08 }}
+              transition={{ duration: 0.5, delay: i * 0.05 }}
               className={`gallery-item rounded-sm relative group ${item.span}`}
               data-cursor="hover"
             >

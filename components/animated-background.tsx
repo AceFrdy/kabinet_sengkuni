@@ -6,6 +6,9 @@ export default function AnimatedBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
+    const isMobile = window.matchMedia('(max-width: 767px)').matches;
+    if (isMobile) return;
+
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
@@ -24,7 +27,7 @@ export default function AnimatedBackground() {
       twinkle: number;
     };
 
-    const count = Math.min(120, Math.floor((w * h) / 14000));
+    const count = Math.min(45, Math.floor((w * h) / 35000));
     const particles: Particle[] = Array.from({ length: count }, () => ({
       x: Math.random() * w,
       y: Math.random() * h,
@@ -77,7 +80,7 @@ export default function AnimatedBackground() {
   }, []);
 
   return (
-    <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+    <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden hidden md:block">
       {/* Base stone texture */}
       <div className="absolute inset-0 bg-[#0B0B0B]" />
 

@@ -34,10 +34,10 @@ export default function Manifesto() {
       <div className="relative z-10 max-w-7xl mx-auto px-6">
         {/* Section header */}
         <motion.div
-          initial={{ opacity: 0, y: 30, filter: 'blur(10px)' }}
-          whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 1 }}
+          transition={{ duration: 0.8 }}
           className="text-center mb-20"
         >
           <div className="flex items-center justify-center gap-4 mb-6">
@@ -56,10 +56,10 @@ export default function Manifesto() {
         <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
           {/* Left: narrative */}
           <motion.div
-            initial={{ opacity: 0, x: -50, filter: 'blur(10px)' }}
-            whileInView={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: '-100px' }}
-            transition={{ duration: 1, delay: 0.2 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
             className="space-y-6"
           >
             <div className="flex items-start gap-4">
@@ -93,10 +93,10 @@ export default function Manifesto() {
 
           {/* Right: wayang illustration with glow */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.9, filter: 'blur(15px)' }}
-            whileInView={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, margin: '-100px' }}
-            transition={{ duration: 1.2, delay: 0.4 }}
+            transition={{ duration: 0.8, delay: 0.3 }}
             className="relative flex items-center justify-center"
           >
             <motion.div style={{ y: imgY }} className="relative">
