@@ -165,10 +165,10 @@ export default function Kabinet() {
       {/* Hidden SVG for thin torn paper clip paths & paper fiber displacement filter */}
       <svg style={{ position: 'absolute', width: 0, height: 0, overflow: 'hidden' }} aria-hidden="true">
         <defs>
-          {/* Micro-fractal noise filter for realistic raw torn paper fibers - fine scale */}
-          <filter id="torn-displace" x="-10%" y="-10%" width="120%" height="120%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.08 0.16" numOctaves="4" result="noise" seed="9" />
-            <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G" />
+          {/* Micro-fractal noise filter for realistic raw torn paper fibers */}
+          <filter id="torn-displace" x="-20%" y="-20%" width="140%" height="140%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.04 0.12" numOctaves="4" result="noise" seed="9" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.5" xChannelSelector="R" yChannelSelector="G" />
           </filter>
 
           {/* Paper fiber gradient */}
@@ -288,33 +288,36 @@ function DossierCard({ minister, index }: { minister: Minister; index: number })
             '--hover-rot': `${hoverRot}deg`,
           } as React.CSSProperties}
         >
-          {/* ── PHOTO LAYER: clipped to show ONLY below the thin organic tear line ── */}
-          <div
-            className="torn-photo-bottom absolute inset-0 overflow-hidden"
-            style={{
-              clipPath: `url(#photo-torn-clip-${variantIndex})`,
-            }}
-          >
-            <img
-              src={minister.imageSrc}
-              alt={minister.title}
-              className="torn-paper-img absolute inset-0 w-full h-full object-cover"
-              style={{ objectPosition: minister.objectPosition || 'center 20%' }}
-            />
-            {/* Dark cinematic vignette overlays */}
-            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/10 to-black/80 pointer-events-none z-10" />
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,_rgba(176,141,87,0.12),_transparent_70%)] pointer-events-none z-10" />
-          </div>
+          {/* Single unified filtered container so photo clip path & paper rim displace together seamlessly */}
+          <div className="absolute inset-0 overflow-hidden" style={{ filter: 'url(#torn-displace)' }}>
+            {/* ── PHOTO LAYER: clipped to show ONLY below the thin organic tear line ── */}
+            <div
+              className="torn-photo-bottom absolute inset-0 overflow-hidden"
+              style={{
+                clipPath: `url(#photo-torn-clip-${variantIndex})`,
+              }}
+            >
+              <img
+                src={minister.imageSrc}
+                alt={minister.title}
+                className="torn-paper-img absolute inset-0 w-full h-full object-cover"
+                style={{ objectPosition: minister.objectPosition || 'center 20%' }}
+              />
+              {/* Dark cinematic vignette overlays */}
+              <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/10 to-black/80 pointer-events-none z-10" />
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,_rgba(176,141,87,0.12),_transparent_70%)] pointer-events-none z-10" />
+            </div>
 
-          {/* ── THIN WHITE/CREAM TORN PAPER FIBER RIM OVERLAY ── */}
-          <svg
-            className="absolute inset-0 w-full h-full z-20 pointer-events-none"
-            viewBox="0 0 100 100"
-            preserveAspectRatio="none"
-            style={{ filter: 'drop-shadow(0px 5px 8px rgba(0,0,0,0.85))' }}
-          >
-            <use href={`#thin-paper-rim-${variantIndex}`} />
-          </svg>
+            {/* ── THIN WHITE/CREAM TORN PAPER FIBER RIM OVERLAY ── */}
+            <svg
+              className="absolute inset-0 w-full h-full z-20 pointer-events-none"
+              viewBox="0 0 100 100"
+              preserveAspectRatio="none"
+              style={{ filter: 'drop-shadow(0px 5px 8px rgba(0,0,0,0.85))' }}
+            >
+              <use href={`#thin-paper-rim-${variantIndex}`} />
+            </svg>
+          </div>
 
           {/* Classification stamp badge */}
           <div className="absolute bottom-3 right-3 z-30 opacity-75">

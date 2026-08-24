@@ -8,7 +8,7 @@ export default function Footer() {
   const scrollTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
   return (
-    <footer id="kontak" className="relative pt-32 pb-12 overflow-hidden border-t border-gold/10">
+    <footer id="kontak" className="relative pt-12 pb-12 overflow-hidden border-t border-gold/10">
       {/* Javanese watermark background */}
       <div
         className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.03]"

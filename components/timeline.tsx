@@ -95,7 +95,7 @@ export default function Timeline() {
   const ActiveIcon = activeEra.icon;
 
   return (
-    <section ref={ref} id="kronik-era" className="relative py-24 md:py-48 overflow-hidden">
+    <section ref={ref} id="kronik-era" className="relative py-12 md:py-24 overflow-hidden">
       {/* Javanese watermark */}
       <div
         className="absolute top-1/2 left-4 -translate-y-1/2 text-7xl javanese-watermark pointer-events-none hidden md:block"

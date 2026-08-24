@@ -63,7 +63,7 @@ const galleryItems: GalleryItem[] = [
 
 export default function Gallery() {
   return (
-    <section id="arsip" className="relative py-32 md:py-48 overflow-hidden">
+    <section id="arsip" className="relative py-12 md:py-24 overflow-hidden">
       <div className="absolute inset-0 batik-kawung opacity-20 pointer-events-none" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-6">

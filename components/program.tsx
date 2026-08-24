@@ -91,7 +91,7 @@ export default function Program() {
       ref={sectionRef}
       id="program"
       onMouseMove={handleMouseMove}
-      className="relative py-32 md:py-48 overflow-hidden"
+      className="relative py-12 md:py-12 overflow-hidden"
     >
       {/* Puppet master hand at top */}
       <PuppetStrings mouse={mouse} />

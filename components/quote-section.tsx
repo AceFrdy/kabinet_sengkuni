@@ -14,7 +14,7 @@ export default function QuoteSection() {
   const glowScale = useTransform(scrollYProgress, [0, 0.5, 1], [0.5, 1.2, 0.5]);
 
   return (
-    <section ref={ref} className="relative py-40 md:py-56 overflow-hidden">
+    <section ref={ref} className="relative py-12 md:py-12 overflow-hidden">
       {/* Crimson glow behind quote */}
       <motion.div
         style={{ scale: glowScale }}

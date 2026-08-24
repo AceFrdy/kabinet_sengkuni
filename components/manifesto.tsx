@@ -22,7 +22,7 @@ export default function Manifesto() {
   const glowScale = useTransform(scrollYProgress, [0, 0.5, 1], [0.8, 1.1, 0.8]);
 
   return (
-    <section ref={ref} id="manifesto" className="relative py-32 md:py-48 overflow-hidden">
+    <section ref={ref} id="manifesto" className="relative py-12 md:py-24 overflow-hidden">
       {/* Javanese letter background */}
       <div
         className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.04]"
